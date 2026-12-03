@@ -46,6 +46,7 @@ Any directory on the filesystem will turn into a `Folder` instance with the same
 It is possible for a directory to contain certain files that change what the directory turns into:
 
 - An `init.lua`, `init.server.lua`, or `init.client.lua` file, described in [Scripts](#scripts).
+- An `init.csv` file, described in [Localization Tables](#localization-tables).
 - An `init.meta.json` file that defines `className`, described in [Meta Files](#meta-files).
 - A `default.project.json` file, described in [Projects](#projects).
 
@@ -103,6 +104,10 @@ An example CSV localization table is:
 Key,Source,Context,Example,es
 Ack,Ack!,,An exclamation of despair,¡Ay!
 ```
+
+If a directory contains `init.csv`, Rojo uses that file to turn the directory itself into a `LocalizationTable`. The table takes the name of the directory, and any other files or subdirectories that Rojo syncs become its children.
+
+For example, `Messages/init.csv` turns `Messages` into a `LocalizationTable`. A `Messages/Notes.txt` file becomes a `StringValue` named `Notes` inside that table.
 
 ## Plain Text
 
