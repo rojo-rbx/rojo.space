@@ -41,7 +41,24 @@ This limitation may be solved by [issue #205](https://github.com/rojo-rbx/rojo/i
 
 ## Folders
 
-Any directory on the filesystem will turn into a `Folder` instance with the same name.
+Within a directory Rojo is syncing, an ordinary subdirectory becomes a `Folder` instance. Rojo does not scan every directory next to your project file, and naming a directory after a Roblox service does not make it that service. To sync into a service, put it in the project tree and map it with `$path`.
+
+For example, this `default.project.json` maps the `src/storage` directory to the `ServerStorage` service:
+
+```json
+{
+  "name": "FolderExample",
+  "tree": {
+    "$className": "DataModel",
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "$path": "src/storage"
+    }
+  }
+}
+```
+
+With this mapping, `src/storage/Items/` becomes a `Folder` named `Items` under `ServerStorage`. A directory such as `unmapped/` next to `default.project.json` is not included just because it exists on disk. See [Project Format](./project-format.md) for more about `$path`.
 
 It is possible for a directory to contain certain files that change what the directory turns into:
 
