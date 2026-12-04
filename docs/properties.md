@@ -18,7 +18,7 @@ Rojo supports most Roblox properties. This page documents all of the properties 
 | [BrickColor](#brickcolor)                           | `Part.BrickColor`               | ✔ | ✔ | ✔ |
 | [CFrame](#cframe)                                   | `Camera.CFrame`                 | ✔ | ✔ | ✔ |
 | [Color3](#color3)                                   | `Lighting.Ambient`              | ✔ | ✔ | ✔ |
-| [Color3uint8](#color3uint8)                         | `Part.BrickColor`               | ✔ | ✔ | ✔ |
+| [Color3uint8](#color3uint8)                         | `Part.Color`                    | ✔ | ✔ | ✔ |
 | [ColorSequence](#colorsequence)                     | `Beam.Color`                    | ✔ | ✔ | ✔ |
 | [Content](#content)                                 | `Decal.Texture`                 | ✔ | ✔ | ✔ |
 | [Enum](#enum)                                       | `Part.Shape`                    | ✔ | ✔ | ✔ |
@@ -198,17 +198,20 @@ For both implicit and explicit values, the format is a list of R, G and B compon
 ```
 
 ### Color3uint8
-The Color3uint8 type cannot be specified implicitly. For explicit values, the format is a list of R, G and B components, respectively. Each component is an integer in the range [0, 255].
+Use the Roblox property name as the key in `$properties`. For example, set a Part's `Color` property, not `Color3uint8`, which is the type name. To use RGB integers from 0 to 255, wrap the array in a `Color3uint8` object:
 
 ```json
 {
+	"$className": "Part",
 	"$properties": {
-		"ExplicitExample": {
-			"Color3uint8": [163, 162, 165]
+		"Color": {
+			"Color3uint8": [91, 154, 76]
 		}
 	}
 }
 ```
+
+For a bare RGB array on `Color`, use [Color3](#color3) components in the range [0, 1] instead.
 
 ### ColorSequence
 The ColorSequence type cannot be specified implicitly. For explicit values, the format is an object with a keypoints field, which is an array of ColorSequenceKeypoints. Each ColorSequenceKeypoint is an object with time and color fields. The color field is a [Color3](#color3).
