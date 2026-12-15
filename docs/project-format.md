@@ -42,6 +42,7 @@ Instance Descriptions correspond one-to-one with the actual Roblox Instances in 
 - `$path`: The path on the filesystem to pull files from into the project.
   - **Optional if `$className` is specified.**
   - Paths are relative to the folder containing the project file.
+  - Can be `{ "optional": "path" }` to skip the instance instead of erroring if the path doesn't exist.
 - `$properties`: Properties to apply to the instance. Values should be [Instance Property Values](#instance-property-value).
   - **Optional**
 - `$ignoreUnknownInstances`: Whether instances that Rojo doesn't know about should be deleted.
