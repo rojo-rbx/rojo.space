@@ -52,7 +52,7 @@ Rojo supports most Roblox properties. This page documents all of the properties 
 | QFont                                               | `Studio.Font`                   | ❌ | ❌ | ❌ |
 
 ## Properties in Project Files
-Many types have an **implicit** and **explicit** format. The [Project format page](../project-format#instance-property-value) decribes these formats in more detail.
+Many types have an **implicit** and **explicit** format. The [Project format page](../project-format#instance-property-value) describes these formats in more detail.
 
 ### Attributes
 Rojo defines the "Attributes" property on any instance to have the Attributes type, allowing it to be specified implicitly.
