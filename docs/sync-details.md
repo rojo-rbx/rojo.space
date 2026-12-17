@@ -21,7 +21,7 @@ This page aims to describe how Rojo turns files on the filesystem into Roblox ob
 | [Plain Text](#plain-text)                   | `*.txt`          |
 | [JSON Modules](#json-modules)               | `*.json`         |
 | [TOML Modules](#toml-modules)               | `*.toml`         |
-| [JSON Models](#json-models)                 | `*.model.json`   |
+| [JSON Models](#json-models)                 | `*.model.json`, `*.model.jsonc` |
 | [Projects](#projects)                       | `*.project.json` |
 | [Meta Files](#meta-files)                   | `*.meta.json`    |
 
@@ -148,6 +148,8 @@ There is a single limitation for TOML syncing: `DateTime` values are converted i
 
 Files ending in `.model.json` can be used to describe simple models. They're designed to be hand-written and are useful for instances like `RemoteEvent`.
 
+Rojo 7.7.0 and later also recognize the `.model.jsonc` extension for JSON models with comments. Rojo 7.6.1 accepts comments inside `.model.json` files but does not recognize the `.model.jsonc` extension.
+
 A JSON model describing a folder containing a `Part` and a `RemoteEvent` could be written as a file named `My Cool Model.model.json` with:
 
 ```json
@@ -202,7 +204,7 @@ Meta files can contain:
 - `className`: Changes the `className` of a containing `Folder` into something else.
   - Usable only in `init.meta.json` files
 - `properties`: A map of properties to set on the instance, just like projects
-  - Usable on anything except `.rbxmx`, `.rbxm`, and `.model.json` files, which already have properties
+  - Usable on anything except `.rbxmx`, `.rbxm`, `.model.json`, and `.model.jsonc` files, which already have properties
 - `ignoreUnknownInstances`: Works just like `$ignoreUnknownInstances` in project files
 
 ### Meta Files to set Rojo metadata
