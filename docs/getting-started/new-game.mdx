@@ -139,13 +139,7 @@ You can also visit the URL printed by Rojo to access extra information about the
 
 Aimed at teams that want serious levels of automation, Rojo can upload places to Roblox.com automatically.
 
-You'll need an existing game on Roblox.com as well as the `.ROBLOSECURITY` cookie of an account that has write access to that game.
-
-:::warning
-It's recommended that you set up a Roblox account dedicated to deploying your game instead of your personal account in case your security cookie is compromised.
-:::
-
-Generating and publishing your game is as simple as:
+You need an existing Roblox experience and the ID of the place you want to update.
 
 <Tabs groupId="installation-kind">
 <TabItem value="vscode" label="VS Code">
@@ -155,13 +149,23 @@ Uploading places is not yet supported in the Rojo VS Code Extension. You can pub
 </TabItem>
 <TabItem value="cli" label="CLI" default>
 
+For automated deployments, use a user-owned [Open Cloud API key](https://create.roblox.com/dashboard/credentials) instead of a Roblox session cookie. In [Rojo 7.8.0](https://github.com/rojo-rbx/rojo/releases/tag/v7.8.0), the key needs the `universe:publish` permission for the target experience. Use the place ID for `--asset-id`, not the universe ID.
+
 ```sh
-rojo upload --asset_id [PLACE ID] --cookie "[SECURITY COOKIE]"
+rojo upload --asset-id 123456789 --api-key "$ROBLOX_API_KEY"
 ```
 
-If you are on Windows and have Roblox Studio installed, `--cookie` is optional and will be pulled from your Roblox Studio session if not specified.
+Replace `123456789` with your place ID and set `ROBLOX_API_KEY` from your CI secret store. To upload a version without publishing it, add `--skip-publish` and give the key `universe-places:write` instead. This still uploads to Roblox; it is not a dry run.
 
-An example project is available on GitHub that deploys to Roblox.com via GitHub Actions automatically: [Desert Bus 2077](https://github.com/Roblox/desert-bus-2077)
+Earlier releases use different options. Rojo 7.7.1, for example, uses `--asset_id` and `--api_key` and requires `--universe_id` for Open Cloud. To check your version, run `rojo upload --help`.
+
+Rojo 7.8.0 also supports the legacy session cookie method. If you need it, use an account with write access to the place and keep the `.ROBLOSECURITY` cookie secret.
+
+```sh
+rojo upload --asset-id 123456789 --cookie "$ROBLOX_SECURITY_COOKIE"
+```
+
+If you are on Windows and have Roblox Studio installed, Rojo can use your Studio session when neither credential is provided.
 
 </TabItem>
 </Tabs>
