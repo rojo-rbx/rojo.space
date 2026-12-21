@@ -217,6 +217,16 @@ If your project has `hello.txt` and there are instances underneath it that you w
 }
 ```
 
+This setting applies to the immediate children of the instance it is set on. It is not inherited by descendants. For example, setting `"$ignoreUnknownInstances": true` on `StarterPlayerScripts` does not protect Studio-only children of a `LocalScript` inside it.
+
+If a folder contains `init.client.luau`, put an `init.meta.json` in the same folder to set this option on the script itself. This tells Rojo to leave unknown direct children of the matching script instance in Studio. Use `ignoreUnknownInstances` without a dollar sign in that file:
+
+```json
+{
+  "ignoreUnknownInstances": true
+}
+```
+
 ### Meta Files for Disabled Scripts
 
 Meta files can be used to set properties on `Script` instances, like `Disabled`.
