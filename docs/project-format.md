@@ -17,6 +17,9 @@ Rojo projects are JSON files that have the `.project.json` extension. They have 
 - `servePlaceIds`: A list of place IDs that this project may be live-synced to. This feature can help prevent overwriting the wrong game with source from Rojo.
   - **Optional**
   - Default is `null`
+- `blockedPlaceIds`: A list of place IDs that the Rojo Studio plugin must not live-sync to. If a place ID is in both this list and `servePlaceIds`, the plugin refuses the connection. This setting does not restrict publishing.
+  - **Optional**
+  - Default is `null`
 - `placeId`: Sets the current place's place ID when connecting to the Rojo server from Roblox Studio.
   - **Optional**
   - Default is `null`
